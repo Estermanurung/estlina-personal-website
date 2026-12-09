@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Ester Manurung Personal Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8f9f6] text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+            <a href="Index.html" class="text-xl font-bold text-green-800">
+                🌿Estlina.M🌿</a>
+            <div class="flex flex-wrap gap-5 text-sm font-medium">
+                <a href="Index.html" class="hover:text-green-700">Home</a>
+                <a href="aboutMe.html" class="hover:text-green-700">About Me</a>
+                <a href="portofolio.html" class="hover:text-green-700">Portofolio</a>
+                <a href="grade.html" class="hover:text-green-700">Grade System</a>
+                <a href="registration.html" class="hover:text-green-700">Registration</a>
+            </div>
+        </nav>
+    </header>
+    <main class="max-w-4xl mx-auto px-5 py-12">
+        <section class="text-center mb-10">
+            <p class="text-sm text-green-700 font-semibold tracking-widest">
+                ACADEMIC TOOL
+            </p>
+            <h1 class="text-4xl font-bold mt-3">
+                Student Grade <span class="text-green-700">Management.</span>
+            </h1>
+            <p class="text-gray-600 mt-4">
+                Calculate student average scores and determine
+                letter grades based on UNAI academic standards.
+            </p>
+        </section>
+        <section class="bg-white p-7 md:p-9 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold mb-6">Student Information</h2>
+            <form id="gradeForm" class="space-y-5" novalidate>
+                <div>
+                    <label for="studentName" class="block font-medium mb-2">
+                        Student Name
+                    </label>
+                    <input type="text" id="studentName" placeholder="Enter student name"
+                        class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+                <label for="nim" class="block font-medium mb-2">
+                    Student ID (NIM)
+                </label>
+                <input type="text" id="nim" placeholder="Enter student ID"
+                    class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+                <div class="grid md:grid-cols-3 gap-5">
+                    <label for="score1" class="block font-medium mb-2">
+                        Assignment 1
+                    </label>
+                    <input type="number" id="score1" min="0" max="100" step="any" placeholder="0 - 100"
+                        class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+                <label for="score1" class="block font-medium mb-2">
+                    Assignment 2
+                </label>
+                <input type="number" id="score2" min="0" max="100" step="any" placeholder="0 - 100"
+                    class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+                <label for="score1" class="block font-medium mb-2">
+                    Assignment 3
+                </label>
+                <input type="number" id="score3" min="0" max="100" step="any" placeholder="0 - 100"
+                    class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+                </div>
+                <p id="errorMessage" class="text-red-600 text-sm" role="alert"></p>
+                <div class="flex flex-wrap gap-3 pt-3">
+                    <button type="submit"
+                        class="bg-green-700 hover:bg-green-800 text-white px-7 py-3 rounded-lg font-semibold transition">
+                        Calculate Grade
+                    </button>
+                    <button type="reset"
+                        class="bg-green-200 hover:bg-green-300 text-white px-7 py-3 rounded-lg font-semibold transition">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </section>
+        <section id="resultSection"
+            class="hidden bg-white p-7 md:p-9 rounded-2xl shadow-sm border border-green-100 mt-8">
+            <h2 class="text-2xl font-bold text-green-800 mb-6">
+                Student Grade Report
+            </h2>
+            <div class="space-y-3 text-gray-700">
+                <p><strong>Student Name:</strong> <span id="resultName"></span></p>
+                <p><strong>NIM:</strong> <span id="resultNim"></span></p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mt-7 text-center">
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <p class="text-xs text-gray-600">Average Score</p>
+                    <p id="averageResult" class="text-2xl font-bold text-green-800 mt-2"></p>
+                </div>
+                <div class="grid grid-cols-3 gap-3 mt-7 text-center">
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <p class="text-xs text-gray-600">Letter Grade</p>
+                        <p id="letterResult" class="text-2xl font-bold text-green-800 mt-2"></p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 mt-7 text-center">
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <p class="text-xs text-gray-600">Grade Point</p>
+                            <p id="pointResult" class="text-2xl font-bold text-green-800 mt-2"></p>
+                        </div>
+                    </div>
+                    <p id="roundingInfo" class="text-xs text-gray-500 mt-4"></p>
+        </section>
+        <section class="bg-white p-7 md:p-9 rounded-2xl shadow-sm border border-gray-100 mt-8">
+            <h2 class="text-2xl font-bold mb-5">Calculation History</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-green-50">
+                        <tr>
+                            <th class="p-3">Student</th>
+                            <th class="p-3">NIM</th>
+                            <th class="p-3">Average</th>
+                            <th class="p-3">Grade</th>
+                            <th class="p-3">Point</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="5" class="text-center p-5 text-gray-500">
+                                No calculation history yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-white border-t py-7 text-center text-sm text-gray-500">
+        &copy; 2026 Ester Manurung. Made with creativity.
+    </footer>
+    <script>
+        const gradeForm = document.getElementById("gradeForm");
+        const errorMessage = document.getElementById("errorMessage");
+        const resultSection = document.getElementById("resultSection");
+        const historyBody = document.getElementById("historyBody");
+        let calculationHistory = [];
+        function getGrade(score) {
+            if (score >= 96) return { letter: "A", point: 4.00 };
+            if (score >= 90) return { letter: "A-", point: 3.67 };
+            if (score >= 86) return { letter: "B+", point: 3.33 };
+            if (score >= 80) return { letter: "B", point: 3.00 };
+            if (score >= 76) return { letter: "B-", point: 2.67 };
+            if (score >= 70) return { letter: "C+", point: 2.33 };
+            if (score >= 65) return { letter: "C", point: 2.00 };
+            if (score >= 60) return { letter: "C-", point: 1.67 };
+            if (score >= 55) return { letter: "D+", point: 1.33 };
+            if (score >= 50) return { letter: "D", point: 1.00 };
+            return { letter: "F", point: 0.00 };
+        }
+        gradeForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            errorMessage.textContent = "";
+            resultSection.classList.add("hidden");
+            const name = document.getElementById("studentName").value.trim();
+            const nim = document.getElementById("nim").value.trim();
+            const scoreInputs = [
+                document.getElementById("score1"),
+                document.getElementById("score2"),
+                document.getElementById("score3")
+            ];
+            if (!name || !nim) {
+                errorMessage.textContent =
+                    "Please enter the student name and NIM.";
+                return;
+            }
+            if (!/^\d+$/.test(nim)) {
+                errorMessage.textContent =
+                    "NIM must contain digits only.";
+                return;
+            }
+            const scores = [];
+            for (let input of scoreInputs) {
+                if (input.value.trim() === "") {
+                    errorMessage.textContent =
+                        "All assignment scores are required.";
+                    return;
+                }
+                const score = Number(input.value);
+                if (!Number.isFinite(score) || score < 0 || score > 100) {
+                    errorMessage.textContent =
+                        "Each score must be between 0 and 100.";
+                    return;
+                }
+                scores.push(score);
+            }
+            const average =
+                (scores[0] + scores[1] + scores[2]) / 3;
+            const roundedAverage = Math.round(average);
+            const grade = getGrade(roundedAverage);
+            document.getElementById("resultName").textContent = name; document.getElementById("resultNim").textContent = nim;
+            document.getElementById("averageResult").textContent = average.toFixed(2);
+            document.getElementById("letterResult").textContent = grade.letter;
+            document.getElementById("pointResult").textContent = grade.point.toFixed(2); 
+            document.getElementById("roundingInfo").textContent = "Grade conversion uses the rounded average: " + roundedAverage;
+            resultSection.classList.remove("hidden");
+            const record = {
+                name: name,
+                nim: nim,
+                average: average.toFixed(2),
+                letter: grade.letter,
+                point: grade.point.toFixed(2)
+            };
+            calculationHistory.push(record);
+            displayHistory();
+            errorMessage.textContent = "Grade calculated successfully!";
+            errorMessage.className = "text-green-700 text-sm";
+        });
+        function displayHistory() {
+            historyBody.innerHTML = "";
+            calculationHistory.forEach(function (record) {
+                const row = document.createElement("tr");
+                row.className = "border-b";
+                const values = [
+                    record.name,
+                    record.nim,
+                    record.average,
+                    record.letter,
+                    record.point
+                ];
+                values.forEach(function (value) {
+                    const cell = document.createElement("td");
+                    cell.className = "p-3";
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+                historyBody.appendChild(row);
+            });
+        }
+        gradeForm.addEventListener("reset", function () {
+            errorMessage.textContent = "";
+            errorMessage.className = "text-red-600 text-sm";
+            resultSection.classList.add("hidden");
+        });
+    </script>
+</body>
+</html>

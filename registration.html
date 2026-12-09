@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Ester Manurung Personal Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8f9f6] text-gray-800">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+            <a href="Index.html" class="text-xl font-bold text-green-800">
+                🌿Estlina.M🌿</a>
+            <div class="flex flex-wrap gap-5 text-sm font-medium">
+                <a href="Index.html" class="hover:text-green-700">Home</a>
+                <a href="aboutMe.html" class="hover:text-green-700">About Me</a>
+                <a href="portofolio.html" class="hover:text-green-700">Portofolio</a>
+                <a href="grade.html" class="hover:text-green-700">Grade System</a>
+                <a href="registration.html" class="hover:text-green-700">Registration</a>
+            </div>
+        </nav>
+    </header>
+    <main class="max-w-3xl mx-auto px-5 py-14">
+        <section class="text-center mb-9">
+            <p class="text-sm font-semibold tracking-widest text-green-700">
+                STUDENT REGISTRATION
+            </p>
+            <h1 class="text-4xl font-bold mt-3">
+                Create Your <span class="text-green-700">Account.</span>
+            </h1>
+            <p class="text-gray-600 mt-4">
+                Complete the registration form below.
+                Please make sure all information is valid.
+            </p>
+        </section>
+        <section class="bg-white rounded-2x1 shadow-sm border border-gray-100 p-7 md:p-10">
+            <form id="registrationForm" novalidate>
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="firstName" class="block font-medium mb-2">
+                            First Name
+                        </label>
+                        <input type="text" id="firstName" maxlength="40" placeholder="Enter first name"
+                            class="form-input w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                        <p id="firstNameError" class="text-red-600 text-xs mt-1"></p>
+                    </div>
+                    <div>
+                        <label for="lastName" class="block font-medium mb-2">
+                            Last Name
+                        </label>
+                        <input type="text" id="lastName" maxlength="40" placeholder="Enter last name"
+                            class="form-input w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                        <p id="lastNameError" class="text-red-600 text-xs mt-1"></p>
+                    </div>
+                    <div>
+                        <label for="nim" class="block font-medium mb-2">
+                            Student ID (NIM)
+                        </label>
+                        <input type="text" id="nim" maxlength="7" inputmode="numeric" placeholder="Enter NIM"
+                            class="form-input w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                        <p id="nimError" class="text-red-600 text-xs mt-1"></p>
+                    </div>
+                    <div>
+                        <label for="phone" class="block font-medium mb-2">
+                            Phone Number
+                        </label>
+                        <input type="tel" id="phone" maxlength="15" inputmode="numeric" placeholder="Enter phone number"
+                            class="form-input w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                        <p id="phoneError" class="text-red-600 text-xs mt-1"></p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="email" class="block font-medium mb-2">
+                            University Email
+                        </label>
+                        <input type="email" id="email" placeholder="example@unai.edu"
+                            class="form-input w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                        <p id="emailError" class="text-red-600 text-xs mt-1"></p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="password" class="block font-medium mb-2">
+                            Password
+                        </label>
+                        <input type="password" id="password" maxlength="16" placeholder="Enter your password"
+                            class="form-input w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                        <p class="text-xs text-gray-500 mt-2">
+                            8-16 characters, uppercase, lowercase, and number.
+                            No symbols or spaces.
+                        </p>
+                        <p id="passwordError" class="text-red-600 text-xs mt-1"></p>
+                    </div>
+                </div>
+                <div id="formMessage" class="hidden mt-6 p-4 rounded-lg text-sm" role="alert">
+                </div>
+                <button type="submit"
+                    class="w-full mt-7 bg-green-700 hover:bg-green-800 text-white font-semibold py-3 rounded-lg transition">
+                    Submit Registration
+                </button>
+                <button type="reset"
+                    class="w-full mt-7 bg-green-700 hover:bg-green-800 text-white font-semibold py-3 rounded-lg transition">
+                    Reset Form
+                </button>
+            </form>
+        </section>
+    </main>
+    <footer class="bg-white border-t py-7 text-center text-sm text-gray-500">
+        &copy; 2026 Ester Manurung. Made with creativity.
+    </footer>
+    <script>
+        const registrationForm =
+            document.getElementById("registrationForm");
+        const formMessage =
+            document.getElementById("formMessage");
+        // Validate registration form
+        registrationForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            // Get input values
+            const firstName =
+                document.getElementById("firstName").value.trim();
+            const lastName =
+                document.getElementById("lastName").value.trim();
+            const nim =
+                document.getElementById("nim").value.trim();
+            const phone =
+                document.getElementById("phone").value.trim();
+            const email =
+                document.getElementById("email").value.trim();
+            const password =
+                document.getElementById("password").value;
+            const fields = [
+                "firstName",
+                "lastName",
+                "nim",
+                "phone",
+                "email",
+                "password"
+            ];
+            fields.forEach(function (field) {
+                document.getElementById(field + "Error").textContent = "";
+                document.getElementById(field).classList.remove(
+                    "border-red-500",
+                    "bg-red-50"
+                );
+            });
+            formMessage.classList.add("hidden");
+            let isValid = true;
+            function showError(field, message) {
+                document.getElementById(field + "Error").textContent =
+                    message;
+                document.getElementById(field).classList.add(
+                    "border-red-500", "bg-red-50"
+                );
+                isValid = false;
+            }
+            if (firstName === "") {
+                showError("firstName", "First name is required.");
+            } else if (firstName.length > 40) {
+                showError("firstName", "Maximum 40 characters.");
+            }
+            if (lastName === "") {
+                showError("lastName", "Last name is required.");
+            } else if (lastName.length > 40) {
+                showError("lastName", "Maximum 40 characters.");
+            }
+            if (nim === "") {
+                showError("nim", "NIM is required.");
+            } else if (!/^\d{1,7}$/.test(nim)) {
+                showError("nim", "NIM must contain 1-7 digits only.");
+            }
+            if (phone === "") {
+                showError("phone", "Phone number is required.");
+            } else if (!/^\d{1,15}$/.test(phone)) {
+                showError("phone", "Phone must contain 1-15 digits only.");
+            }
+            const emailPattern =
+                /^[A-Za-z0-9.]+@unai\.edu$/;
+            if (email === "") {
+                showError("email", "Email is required.");
+            } else if (!emailPattern.test(email)) {
+                showError("email", "Use a valid @unai.edu email address.");
+            }
+            const passwordPattern =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]{8,16}$/;
+            if (password === "") {
+                showError("password", "Password is required.");
+            } else if (!passwordPattern.test(password)) {
+                showError(
+                    "password",
+                    "Password must have 8-16 characters, uppercase, lowercase, and numbers only."
+                );
+            }
+            if (!isValid) {
+                formMessage.textContent =
+                    "Please correct the errors in the form.";
+                formMessage.className =
+                    "mt-6 p-4 rounded-lg text-sm bg-red-50 text-red-700";
+                return;
+            }
+            formMessage.textContent = "Registration information is valid!";
+            alert("Registration Successful");
+        });
+        registrationForm.addEventListener("reset", function () {
+            const fields = [
+                "firstName",
+                "lastName",
+                "nim",
+                "phone",
+                "email",
+                "password"
+            ];
+            fields.forEach(function (field) {
+                document.getElementById(field + "Error").textContent = "";
+                document.getElementById(field).classList.remove(
+                    "border-red-500",
+                    "bg-red-50"
+                );
+            });
+            formMessage.className = "hidden";
+            formMessage.textContent = "";
+        });
+    </script>
+</body>
+</html>
